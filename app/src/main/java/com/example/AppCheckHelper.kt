@@ -1,4 +1,4 @@
-package com.example
+ com.example
 
 import android.content.Context
 import android.content.Intent
@@ -63,10 +63,8 @@ fun configureAppCheck(context: Context, intent: Intent?) {
                     Log.e(TAG, "recaptcha_site_key is blank.")
                 }
             } else {
-                Log.e(TAG, "recaptcha_site_key string resource not found.")
+                Log.e(TAG, "recaptcha_site_key string resour
             }
         }
     } catch (e: Exception) {
         Log.e(TAG, "Failed to initialize Firebase App Check", e)
-    }
-}
