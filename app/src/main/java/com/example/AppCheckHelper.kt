@@ -34,7 +34,6 @@ fun configureAppCheck(context: Context, intent: Intent?) {
         val appCheck = FirebaseAppCheck.getInstance(firebaseApp)
 
         if (BuildConfig.DEBUG) {
-
             val debugToken =
                 intent?.getStringExtra(DEBUG_TOKEN_EXTRA)
 
@@ -60,7 +59,6 @@ fun configureAppCheck(context: Context, intent: Intent?) {
             Log.d(TAG, "Debug App Check installed.")
 
         } else {
-
             val resId = context.resources.getIdentifier(
                 RECAPTCHA_SITE_KEY_RES,
                 "string",
@@ -75,10 +73,8 @@ fun configureAppCheck(context: Context, intent: Intent?) {
 
             val siteKey = context.getString(resId)
 
-            if (siteKey.isBlank()) {
-                throw IllegalStateException(
-                    "recaptcha_site_key is blank."
-                )
+            require(siteKey.isNotBlank()) {
+                "recaptcha_site_key is blank."
             }
 
             appCheck.installAppCheckProviderFactory(
@@ -89,6 +85,7 @@ fun configureAppCheck(context: Context, intent: Intent?) {
         }
 
     } catch (e: Exception) {
-    Log.e(TAG, "Firebase App Check initialization failed", e)
-}
+        Log.e(TAG, "Firebase App Check initialization failed", e)
+        // Do not crash the app if App Check setup fails.
+    }
 }
