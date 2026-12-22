@@ -1,9 +1,11 @@
+
 name: Build JARVIS APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -22,26 +24,26 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      -       - name: Setup Android SDK
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
       - name: Accept Android Licenses
-        run: yes | sdkmanager --licenses || true
+        run: yes | sdkmanager --licenses > /dev/null || true
 
       - name: Install Android SDK
         run: sdkmanager "platforms;android-37"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.3.1'
 
       - name: Build APK
-        run: gradle :app:assembleDebug --stacktrace
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:assembleDebug --stacktrace
 
       - name: Upload JARVIS APK
         uses: actions/upload-artifact@v4
         with:
-          name: Jarvis-debug
+          name: jarvis-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
