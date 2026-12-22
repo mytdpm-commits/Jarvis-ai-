@@ -89,7 +89,6 @@ fun configureAppCheck(context: Context, intent: Intent?) {
         }
 
     } catch (e: Exception) {
-        Log.e(TAG, "Firebase App Check initialization failed", e)
-        throw e
-    }
+    Log.e(TAG, "Firebase App Check initialization failed", e)
+}
 }
