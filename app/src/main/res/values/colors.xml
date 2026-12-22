@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="jarvis_bg_void">#FF020611</color>
+    <color name="jarvis_navy">#FF061224</color>
+    <color name="jarvis_electric_blue">#FF0A84FF</color>
+    <color name="jarvis_neon_cyan">#FF00F0FF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
